@@ -1549,17 +1549,48 @@
 
     /* 포트폴리오 마스코트 이미지 */
     .hero-mascot{
+      position:relative;
+      isolation:isolate;
       min-width:0;
       width:100%;
       max-width:600px;
       justify-self:end;
       margin:0;
+      background:
+        radial-gradient(circle at 9% 26%, rgba(239,77,69,.20) 0 4px, transparent 5px),
+        radial-gradient(circle at 91% 19%, rgba(134,128,221,.20) 0 5px, transparent 6px),
+        radial-gradient(circle at 94% 62%, rgba(239,77,69,.14) 0 3px, transparent 4px),
+        radial-gradient(circle at 12% 78%, rgba(134,128,221,.16) 0 3px, transparent 4px);
+    }
+    .hero-mascot::before,
+    .hero-mascot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:47%;
+      transform:translate(-50%,-50%);
+      aspect-ratio:1;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .hero-mascot::before{
+      width:72%;
+      background:linear-gradient(145deg,rgba(255,221,214,.64),rgba(227,222,250,.55) 65%,rgba(255,255,255,.25));
+      box-shadow:0 0 70px rgba(231,190,204,.12);
+    }
+    .hero-mascot::after{
+      width:81%;
+      border:1px solid rgba(166,151,193,.24);
     }
     .hero-mascot img{
       display:block;
-      width:100%;
+      position:relative;
+      z-index:1;
+      width:91%;
       height:auto;
       object-fit:contain;
+      margin:0 auto;
     }
     .portfolio-section{padding-top:18px}
     @media(min-width:801px) and (max-width:1100px){
