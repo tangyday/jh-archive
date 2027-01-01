@@ -833,7 +833,18 @@
       object-position:center top;
     }
 
-    /* 상세페이지: 원본 상단을 정사각형으로 크롭해 표시 */
+    /* 상세페이지: 상단을 가로형 16:9로 크롭하고 두 카드를 넓게 배치 */
+    #event-gallery #detail-page-grid{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    #detail-page-grid .banner-media{
+      aspect-ratio:16/9;
+    }
+    @media(max-width:560px){
+      #event-gallery #detail-page-grid{
+        grid-template-columns:minmax(0,1fr);
+      }
+    }
     #detail-page-grid .banner-media img{
       position:absolute;
       inset:0;
