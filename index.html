@@ -833,21 +833,10 @@
       object-position:center top;
     }
 
-    /* 상세페이지: 상단을 가로형 16:9로 크롭하고 두 카드를 넓게 배치 */
-    #event-gallery #detail-page-grid{
-      grid-template-columns:repeat(2,minmax(0,1fr));
-    }
+    /* 상세페이지: 작은 정사각형 썸네일에 원본 상단을 비율 유지하여 표시 */
     #detail-page-grid .banner-media{
-      aspect-ratio:16/9;
-    }
-    /* PASS는 하단 안내 문구까지 보이도록 상단 크롭 범위를 확장 */
-    #detail-page-grid .detail-pass .banner-media{
-      aspect-ratio:1347/812;
-    }
-    @media(max-width:560px){
-      #event-gallery #detail-page-grid{
-        grid-template-columns:minmax(0,1fr);
-      }
+      aspect-ratio:1/1;
+      overflow:hidden;
     }
     #detail-page-grid .banner-media img{
       position:absolute;
@@ -2367,21 +2356,41 @@
             <div class="banner-grid" id="detail-page-grid">
               <a class="banner-card" href="https://jh-archive.pages.dev/eck-voucher/" target="_blank" rel="noopener noreferrer">
                 <div class="banner-media">
-                  <img src="https://jh-archive.pages.dev/eck-voucher/detail.png" alt="ECK 평생교육이용권 상세페이지 상단" loading="lazy" decoding="async">
+                  <img src="https://jh-archive.pages.dev/eck-voucher/detail.png" alt="ECK 평생교육이용권(PC) 상세페이지 상단" loading="lazy" decoding="async">
                 </div>
                 <div class="banner-info">
                   <small>DETAIL PAGE · ECK</small>
-                  <strong>ECK 평생교육이용권 상세페이지</strong>
+                  <strong>ECK 평생교육이용권(PC) 상세페이지</strong>
                 </div>
               </a>
 
-              <a class="banner-card detail-pass" href="https://jh-archive.pages.dev/eck-pass" target="_blank" rel="noopener noreferrer">
+              <a class="banner-card" href="https://jh-archive.pages.dev/eck-voucher/mobile/" target="_blank" rel="noopener noreferrer">
                 <div class="banner-media">
-                  <img src="https://jh-archive.pages.dev/eck-pass/detail.png" alt="ECK PASS 상세페이지 상단" loading="lazy" decoding="async">
+                  <img src="https://jh-archive.pages.dev/eck-voucher/mobile/detail.png" alt="ECK 평생교육이용권(모바일) 상세페이지 상단" loading="lazy" decoding="async">
                 </div>
                 <div class="banner-info">
                   <small>DETAIL PAGE · ECK</small>
-                  <strong>ECK PASS 상세페이지</strong>
+                  <strong>ECK 평생교육이용권(모바일) 상세페이지</strong>
+                </div>
+              </a>
+
+              <a class="banner-card" href="https://jh-archive.pages.dev/eck-pass" target="_blank" rel="noopener noreferrer">
+                <div class="banner-media">
+                  <img src="https://jh-archive.pages.dev/eck-pass/detail.png" alt="ECK PASS(PC) 상세페이지 상단" loading="lazy" decoding="async">
+                </div>
+                <div class="banner-info">
+                  <small>DETAIL PAGE · ECK</small>
+                  <strong>ECK PASS(PC) 상세페이지</strong>
+                </div>
+              </a>
+
+              <a class="banner-card" href="https://jh-archive.pages.dev/eck-pass/mobile/" target="_blank" rel="noopener noreferrer">
+                <div class="banner-media">
+                  <img src="https://jh-archive.pages.dev/eck-pass/mobile/detail.png" alt="ECK PASS(모바일) 상세페이지 상단" loading="lazy" decoding="async">
+                </div>
+                <div class="banner-info">
+                  <small>DETAIL PAGE · ECK</small>
+                  <strong>ECK PASS(모바일) 상세페이지</strong>
                 </div>
               </a>
             </div>
