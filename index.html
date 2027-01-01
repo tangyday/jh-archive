@@ -818,17 +818,19 @@
       background:#fff;
     }
 
-    /* ECK 앱 이미지는 원본 가로·세로 비율대로 표시 */
+    /* ECK 앱 썸네일: 동일한 9:16 틀, 원본 비율 유지, 상단 기준으로 하단만 잘라 표시 */
     #eck-app-grid .banner-media{
-      aspect-ratio:auto;
-      display:block;
+      aspect-ratio:9/16;
+      overflow:hidden;
     }
 
     #eck-app-grid .banner-media img{
-      position:relative;
+      position:absolute;
+      inset:0;
       width:100%;
-      height:auto;
-      object-fit:contain;
+      height:100%;
+      object-fit:cover;
+      object-position:center top;
     }
 
     .banner-card.app-card .banner-info strong{
