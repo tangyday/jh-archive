@@ -1512,58 +1512,167 @@
       header .portfolio-tab, header .portfolio-contact{padding:0 2px}
     }
 
-    /* 첫 화면에서 소개와 카테고리 탭을 함께 볼 수 있도록 상단 높이 축소 */
+    /* 넓은 소개 영역 + 실제 작업물을 담은 에디토리얼 쇼케이스 */
     header{padding:11px 0}
     .brand{font-size:17px}
     .nav-links{font-size:13px;gap:20px}
-    .hero{padding:48px 0 28px}
+    .hero{padding:clamp(64px,7vw,108px) 0 72px}
+    .hero-layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+      align-items:center;
+      gap:clamp(24px,4vw,56px);
+    }
+    .hero-copy{min-width:0}
     .hero .eyebrow{
-      font-size:11px;
-      padding:6px 10px;
-      margin-bottom:15px;
+      font-size:12px;
+      padding:7px 12px;
+      margin-bottom:23px;
     }
     .hero h1{
-      font-size:clamp(34px,5.15vw,60px);
-      line-height:1.1;
+      font-size:clamp(42px,5.25vw,68px);
+      line-height:1.12;
+      letter-spacing:-.052em;
+      font-weight:800;
+      word-break:keep-all;
     }
+    .hero-highlight{color:var(--accent)}
     .hero p{
-      font-size:15px;
-      line-height:1.65;
-      margin-top:16px;
+      font-size:16px;
+      line-height:1.75;
+      margin-top:23px;
+      max-width:570px;
     }
-    .hero-meta{
-      gap:7px;
-      margin-top:20px;
-    }
-    .hero-meta .chip{
-      padding:7px 11px;
-      font-size:11px;
-      line-height:1.4;
-    }
-    .portfolio-section{padding-top:4px}
+    .hero .pc-hero-break{display:none}
+    .hero-meta{gap:8px;margin-top:29px}
+    .hero-meta .chip{font-size:12px;padding:8px 12px;line-height:1.45}
 
+    /* 모든 사진은 기존 포트폴리오에 등록한 실제 작업물 */
+    .hero-showcase{
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);
+      align-items:center;
+      gap:16px;
+      min-width:0;
+      isolation:isolate;
+      padding:5px 0;
+    }
+    .hero-showcase::before{
+      position:absolute;
+      content:"";
+      z-index:-1;
+      inset:-8% -3%;
+      border-radius:50%;
+      background:radial-gradient(ellipse at 43% 30%,rgba(239,77,69,.09),transparent 72%),
+        radial-gradient(ellipse at 75% 70%,rgba(134,128,221,.12),transparent 66%);
+      pointer-events:none;
+    }
+    .hero-showcase-left{
+      display:grid;
+      gap:15px;
+      min-width:0;
+    }
+    .hero-preview{
+      min-width:0;
+      background:rgba(255,255,255,.94);
+      border:1px solid rgba(228,231,239,.9);
+      padding:7px;
+      border-radius:17px;
+      box-shadow:0 14px 36px rgba(28,33,52,.09);
+    }
+    .hero-preview-image{
+      border-radius:11px;
+      width:100%;
+      display:block;
+      object-fit:contain;
+      background:#fff;
+    }
+    .hero-preview--web .hero-preview-image{aspect-ratio:16/10}
+    .hero-preview--visual{width:78%;justify-self:end}
+    .hero-preview--visual .hero-preview-image{aspect-ratio:1}
+    .hero-preview--app .hero-preview-image{aspect-ratio:9/16}
+    .hero-preview figcaption{
+      display:flex;
+      flex-direction:column;
+      gap:1px;
+      padding:8px 5px 4px;
+      line-height:1.35;
+      min-width:0;
+    }
+    .hero-preview-type{
+      font-size:9px;
+      font-weight:750;
+      letter-spacing:.065em;
+      color:var(--accent);
+    }
+    .hero-preview-name{
+      color:var(--text);
+      font-size:12px;
+      font-weight:700;
+      word-break:keep-all;
+    }
+    .portfolio-section{padding-top:18px}
+    @media(min-width:801px) and (max-width:1100px){
+      .hero-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px}
+      .hero h1{font-size:clamp(38px,5.05vw,56px)}
+      .hero-preview-name{font-size:11px}
+    }
     @media(max-width:800px){
       header{padding:9px 0}
-      .hero{padding:28px 0 18px}
-      .hero .eyebrow{font-size:10px;padding:5px 9px;margin-bottom:12px}
-      .hero h1{font-size:clamp(27px,7.3vw,39px);line-height:1.13}
-      .hero p{font-size:13.5px;line-height:1.6;margin-top:13px}
-      .hero-meta{gap:6px;margin-top:15px}
-      .hero-meta .chip{font-size:10.5px;padding:5px 8px}
-      .portfolio-section{padding-top:0}
+      .hero{padding:56px 0 46px}
+      .hero-layout{grid-template-columns:minmax(0,1fr);gap:34px}
+      .hero .eyebrow{margin-bottom:18px}
+      .hero h1{font-size:clamp(32px,8.2vw,54px);line-height:1.13}
+      .hero p{font-size:15px;line-height:1.7;margin-top:19px}
+      .hero-meta{gap:7px;margin-top:23px}
+      .hero-meta .chip{font-size:11px;padding:6px 10px}
+      .hero-showcase{width:100%;max-width:540px;margin:auto;gap:12px}
+      .hero-showcase-left{gap:11px}
+      .hero-preview{padding:5px;border-radius:14px}
+      .hero-preview-image{border-radius:9px}
+      .hero-preview figcaption{padding:7px 3px 3px}
+      .hero-preview-name{font-size:11px}
+      .portfolio-section{padding-top:4px}
     }
-    @media(max-width:380px), (max-width:800px) and (max-height:620px){
-      .hero{padding-top:22px;padding-bottom:14px}
-      .hero h1{font-size:clamp(26px,7.15vw,34px)}
-      .hero p{font-size:13px;line-height:1.55;margin-top:11px}
-      .hero-meta{margin-top:12px;gap:5px}
-      .hero-meta .chip{font-size:10px;padding:5px 7px}
+    @media(max-width:380px){
+      .hero{padding-top:44px;padding-bottom:36px}
+      .hero h1{font-size:clamp(29px,8.2vw,36px)}
+      .hero-showcase{gap:9px}
+      .hero-showcase-left{gap:9px}
+      .hero-preview--visual{width:82%}
+      .hero-preview-type{font-size:8.5px}
+      .hero-preview-name{font-size:10.5px}
     }
-    @media(min-width:801px) and (max-height:620px){
-      .hero{padding:26px 0 16px}
-      .hero h1{font-size:clamp(32px,4.7vw,48px)}
-      .hero p{margin-top:10px}
-      .hero-meta{margin-top:12px}
+
+    /* 글꼴과 관계없이 얇은 선으로 표시되는 맨 위로 이동 화살표 */
+    .back-to-top-arrow{
+      position:relative;
+      display:block;
+      width:16px;
+      height:18px;
+    }
+    .back-to-top-arrow::before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:2px;
+      width:1.5px;
+      height:15px;
+      border-radius:1px;
+      background:currentColor;
+      transform:translateX(-50%);
+    }
+    .back-to-top-arrow::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:2px;
+      width:8px;
+      height:8px;
+      border-top:1.5px solid currentColor;
+      border-left:1.5px solid currentColor;
+      transform:translateX(-50%) rotate(45deg);
     }
   </style>
 </head>
@@ -1582,22 +1691,49 @@
 
   <main>
     <section class="hero">
-      <div class="wrap">
-        <div class="eyebrow">WEB · APP · DESIGN · AI</div>
-        <h1>기획하고,<br>AI와 함께 만들고,<br>실제로 구현합니다.</h1>
-        <p>
-          웹페이지부터 모바일 앱까지, 아이디어를 구조화하고 디자인해<span class="pc-hero-break"><br></span>
-          실제로 사용할 수 있는 화면으로 만듭니다.<span class="pc-hero-break"><br></span>
-          업무 프로젝트와 개인 프로젝트를 함께 기록합니다.
-        </p>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow">WEB · APP · DESIGN · AI</div>
+          <h1>기획하고,<br>AI와 함께 만들고,<br>실제로 <span class="hero-highlight">구현합니다.</span></h1>
+          <p>
+            웹페이지부터 모바일 앱까지, 아이디어를 구조화하고 디자인해
+            실제로 사용할 수 있는 화면으로 만듭니다.
+            업무 프로젝트와 개인 프로젝트를 함께 기록합니다.
+          </p>
+          <div class="hero-meta">
+            <span class="chip">Web Planning</span>
+            <span class="chip">UI / UX</span>
+            <span class="chip">AI Creative</span>
+            <span class="chip">HTML / CSS / JS</span>
+            <span class="chip">GitHub Pages</span>
+            <span class="chip">Android / Google Play</span>
+          </div>
+        </div>
 
-        <div class="hero-meta">
-          <span class="chip">Web Planning</span>
-          <span class="chip">UI / UX</span>
-          <span class="chip">AI Creative</span>
-          <span class="chip">HTML / CSS / JS</span>
-          <span class="chip">GitHub Pages</span>
-          <span class="chip">Android / Google Play</span>
+        <div class="hero-showcase" role="group" aria-label="대표 작업 미리보기">
+          <div class="hero-showcase-left">
+            <figure class="hero-preview hero-preview--web">
+              <img class="hero-preview-image" src="./images/landing-thumbnail.webp" alt="기업 전용 외국어 구독 서비스 랜딩페이지" decoding="async">
+              <figcaption>
+                <span class="hero-preview-type">WEB PLANNING</span>
+                <span class="hero-preview-name">기업 전용 구독 서비스</span>
+              </figcaption>
+            </figure>
+            <figure class="hero-preview hero-preview--visual">
+              <img class="hero-preview-image" src="./images/events/27.01.webp" alt="2027년 1월 ECK온라인강좌 새해 이벤트 배너" decoding="async">
+              <figcaption>
+                <span class="hero-preview-type">VISUAL DESIGN</span>
+                <span class="hero-preview-name">2027년 1월 이벤트</span>
+              </figcaption>
+            </figure>
+          </div>
+          <figure class="hero-preview hero-preview--app">
+            <img class="hero-preview-image" src="./images/app/dearpocket-app-shot-01.webp" alt="Dear Pocket 월급 관리 가계부 앱의 홈 화면" decoding="async">
+            <figcaption>
+              <span class="hero-preview-type">APP DEVELOPMENT</span>
+              <span class="hero-preview-name">Dear Pocket</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -2919,7 +3055,7 @@
   </script>
 
 
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="맨 위로 이동">↑</button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="맨 위로 이동"><span class="back-to-top-arrow" aria-hidden="true"></span></button>
 
 
   <script>
