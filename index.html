@@ -840,6 +840,10 @@
     #detail-page-grid .banner-media{
       aspect-ratio:16/9;
     }
+    /* PASS는 하단 안내 문구까지 보이도록 상단 크롭 범위를 확장 */
+    #detail-page-grid .detail-pass .banner-media{
+      aspect-ratio:1347/812;
+    }
     @media(max-width:560px){
       #event-gallery #detail-page-grid{
         grid-template-columns:minmax(0,1fr);
@@ -2371,7 +2375,7 @@
                 </div>
               </a>
 
-              <a class="banner-card" href="https://jh-archive.pages.dev/eck-pass" target="_blank" rel="noopener noreferrer">
+              <a class="banner-card detail-pass" href="https://jh-archive.pages.dev/eck-pass" target="_blank" rel="noopener noreferrer">
                 <div class="banner-media">
                   <img src="https://jh-archive.pages.dev/eck-pass/detail.png" alt="ECK PASS 상세페이지 상단" loading="lazy" decoding="async">
                 </div>
