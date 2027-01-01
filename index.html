@@ -833,6 +833,23 @@
       object-position:center top;
     }
 
+    /* 상세페이지: 원본 상단을 정사각형으로 크롭해 표시 */
+    #detail-page-grid .banner-media img{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center top;
+    }
+    #detail-page-grid .banner-media::before{
+      content:"DETAIL PAGE";
+    }
+    #detail-page-grid .banner-card:focus-visible{
+      outline:2px solid var(--accent);
+      outline-offset:3px;
+    }
+
     .banner-card.app-card .banner-info strong{
       font-size:16px;
       line-height:1.35;
@@ -2101,7 +2118,7 @@
             <div>
               <h2>Visual Works</h2>
             </div>
-            <p>업무에서 직접 기획·제작한 이벤트 및 기타 배너를 모았습니다.</p>
+            <p>업무에서 직접 기획·제작한 배너와 상세페이지를 모았습니다.</p>
           </div>
 
           <div class="gallery-group">
@@ -2325,6 +2342,34 @@
               </article>
             </div>
             <div class="gallery-pagination" id="other-pagination" aria-label="기타 배너 페이지"></div>
+          </div>
+          <div class="gallery-group" id="detail-pages">
+            <div class="gallery-subhead">
+              <h3>상세페이지</h3>
+              <p>상품 · 서비스 상세페이지 디자인</p>
+            </div>
+
+            <div class="banner-grid" id="detail-page-grid">
+              <a class="banner-card" href="https://jh-archive.pages.dev/eck-voucher/" target="_blank" rel="noopener noreferrer">
+                <div class="banner-media">
+                  <img src="https://jh-archive.pages.dev/eck-voucher/detail.png" alt="ECK 평생교육이용권 상세페이지 상단" loading="lazy" decoding="async">
+                </div>
+                <div class="banner-info">
+                  <small>DETAIL PAGE · ECK</small>
+                  <strong>ECK 평생교육이용권 상세페이지</strong>
+                </div>
+              </a>
+
+              <a class="banner-card" href="https://jh-archive.pages.dev/eck-pass" target="_blank" rel="noopener noreferrer">
+                <div class="banner-media">
+                  <img src="https://jh-archive.pages.dev/eck-pass/detail.png" alt="ECK PASS 상세페이지 상단" loading="lazy" decoding="async">
+                </div>
+                <div class="banner-info">
+                  <small>DETAIL PAGE · ECK</small>
+                  <strong>ECK PASS 상세페이지</strong>
+                </div>
+              </a>
+            </div>
           </div>
         </section>
 
