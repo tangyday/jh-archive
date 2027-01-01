@@ -1512,7 +1512,7 @@
       header .portfolio-tab, header .portfolio-contact{padding:0 2px}
     }
 
-    /* 넓은 소개 영역 + 실제 작업물을 담은 에디토리얼 쇼케이스 */
+    /* 넓은 소개 영역 + 포트폴리오 마스코트 */
     header{padding:11px 0}
     .brand{font-size:17px}
     .nav-links{font-size:13px;gap:20px}
@@ -1547,76 +1547,24 @@
     .hero-meta{gap:8px;margin-top:29px}
     .hero-meta .chip{font-size:12px;padding:8px 12px;line-height:1.45}
 
-    /* 모든 사진은 기존 포트폴리오에 등록한 실제 작업물 */
-    .hero-showcase{
-      position:relative;
-      display:grid;
-      grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);
-      align-items:center;
-      gap:16px;
+    /* 포트폴리오 마스코트 이미지 */
+    .hero-mascot{
       min-width:0;
-      isolation:isolate;
-      padding:5px 0;
-    }
-    .hero-showcase::before{
-      position:absolute;
-      content:"";
-      z-index:-1;
-      inset:-8% -3%;
-      border-radius:50%;
-      background:radial-gradient(ellipse at 43% 30%,rgba(239,77,69,.09),transparent 72%),
-        radial-gradient(ellipse at 75% 70%,rgba(134,128,221,.12),transparent 66%);
-      pointer-events:none;
-    }
-    .hero-showcase-left{
-      display:grid;
-      gap:15px;
-      min-width:0;
-    }
-    .hero-preview{
-      min-width:0;
-      background:rgba(255,255,255,.94);
-      border:1px solid rgba(228,231,239,.9);
-      padding:7px;
-      border-radius:17px;
-      box-shadow:0 14px 36px rgba(28,33,52,.09);
-    }
-    .hero-preview-image{
-      border-radius:11px;
       width:100%;
+      max-width:600px;
+      justify-self:end;
+      margin:0;
+    }
+    .hero-mascot img{
       display:block;
+      width:100%;
+      height:auto;
       object-fit:contain;
-      background:#fff;
-    }
-    .hero-preview--web .hero-preview-image{aspect-ratio:16/10}
-    .hero-preview--visual{width:78%;justify-self:end}
-    .hero-preview--visual .hero-preview-image{aspect-ratio:1}
-    .hero-preview--app .hero-preview-image{aspect-ratio:9/16}
-    .hero-preview figcaption{
-      display:flex;
-      flex-direction:column;
-      gap:1px;
-      padding:8px 5px 4px;
-      line-height:1.35;
-      min-width:0;
-    }
-    .hero-preview-type{
-      font-size:9px;
-      font-weight:750;
-      letter-spacing:.065em;
-      color:var(--accent);
-    }
-    .hero-preview-name{
-      color:var(--text);
-      font-size:12px;
-      font-weight:700;
-      word-break:keep-all;
     }
     .portfolio-section{padding-top:18px}
     @media(min-width:801px) and (max-width:1100px){
       .hero-layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px}
       .hero h1{font-size:clamp(38px,5.05vw,56px)}
-      .hero-preview-name{font-size:11px}
     }
     @media(max-width:800px){
       header{padding:9px 0}
@@ -1627,22 +1575,12 @@
       .hero p{font-size:15px;line-height:1.7;margin-top:19px}
       .hero-meta{gap:7px;margin-top:23px}
       .hero-meta .chip{font-size:11px;padding:6px 10px}
-      .hero-showcase{width:100%;max-width:540px;margin:auto;gap:12px}
-      .hero-showcase-left{gap:11px}
-      .hero-preview{padding:5px;border-radius:14px}
-      .hero-preview-image{border-radius:9px}
-      .hero-preview figcaption{padding:7px 3px 3px}
-      .hero-preview-name{font-size:11px}
+      .hero-mascot{max-width:520px;margin:0 auto;justify-self:center}
       .portfolio-section{padding-top:4px}
     }
     @media(max-width:380px){
       .hero{padding-top:44px;padding-bottom:36px}
       .hero h1{font-size:clamp(29px,8.2vw,36px)}
-      .hero-showcase{gap:9px}
-      .hero-showcase-left{gap:9px}
-      .hero-preview--visual{width:82%}
-      .hero-preview-type{font-size:8.5px}
-      .hero-preview-name{font-size:10.5px}
     }
 
     /* 글꼴과 관계없이 얇은 선으로 표시되는 맨 위로 이동 화살표 */
@@ -1710,31 +1648,9 @@
           </div>
         </div>
 
-        <div class="hero-showcase" role="group" aria-label="대표 작업 미리보기">
-          <div class="hero-showcase-left">
-            <figure class="hero-preview hero-preview--web">
-              <img class="hero-preview-image" src="./images/landing-thumbnail.webp" alt="기업 전용 외국어 구독 서비스 랜딩페이지" decoding="async">
-              <figcaption>
-                <span class="hero-preview-type">WEB PLANNING</span>
-                <span class="hero-preview-name">기업 전용 구독 서비스</span>
-              </figcaption>
-            </figure>
-            <figure class="hero-preview hero-preview--visual">
-              <img class="hero-preview-image" src="./images/events/27.01.webp" alt="2027년 1월 ECK온라인강좌 새해 이벤트 배너" decoding="async">
-              <figcaption>
-                <span class="hero-preview-type">VISUAL DESIGN</span>
-                <span class="hero-preview-name">2027년 1월 이벤트</span>
-              </figcaption>
-            </figure>
-          </div>
-          <figure class="hero-preview hero-preview--app">
-            <img class="hero-preview-image" src="./images/app/dearpocket-app-shot-01.webp" alt="Dear Pocket 월급 관리 가계부 앱의 홈 화면" decoding="async">
-            <figcaption>
-              <span class="hero-preview-type">APP DEVELOPMENT</span>
-              <span class="hero-preview-name">Dear Pocket</span>
-            </figcaption>
-          </figure>
-        </div>
+        <figure class="hero-mascot">
+          <img src="./jh-archive-hero.png" width="1448" height="1086" alt="노트북으로 작업하는 정혜와 고양이 코코, 나나의 3D 캐릭터" fetchpriority="high" decoding="async">
+        </figure>
       </div>
     </section>
 
