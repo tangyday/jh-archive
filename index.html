@@ -15,7 +15,7 @@
   <meta name="twitter:description" content="웹 기획부터 디자인, AI 활용, 실제 구현까지. 정혜의 크리에이티브 포트폴리오입니다." />
   <meta name="twitter:image" content="./images/og-image.png" />
 
-  <title>JH ARCHIVE | WEB · DESIGN · AI</title>
+  <title>JH ARCHIVE | WEB · APP · DESIGN · AI</title>
 
   <!-- 기기별 시스템 폰트 차이를 막기 위해 Pretendard 웹폰트를 고정 사용 -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -235,6 +235,48 @@
     }
     .thumb.sweet-balance{
       background:linear-gradient(135deg,#fce8ef 0%,#f9f1e5 55%,#e9f5ea 100%);
+    }
+
+
+    /* Android 앱 카드: 웹 썸네일과 구분되는 앱 아이콘 + 스토어 스크린샷 */
+    .project-apps{margin-top:48px}
+    .project-apps-head{margin-bottom:20px}
+    .project-apps-head h3{font-size:24px;letter-spacing:-.035em}
+    .project-apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .project-apps-grid .card{display:flex;flex-direction:column}
+    .project-apps-grid .card-body{flex:1;display:flex;flex-direction:column}
+    .project-apps-grid .skills{margin-top:auto;padding-top:22px}
+    .thumb.app-nyamplay{background:linear-gradient(135deg,#ffe9ad 0%,#fff5d4 56%,#e1f1ef 100%)}
+    .thumb.app-dearpocket{background:linear-gradient(135deg,#f4d8e7 0%,#f9ebf2 58%,#e7e3f8 100%)}
+    .thumb.app-sweetbalance{background:linear-gradient(135deg,#f9dfe7 0%,#f9efe7 56%,#e1efdf 100%)}
+    .store-visual{
+      position:relative;z-index:1;display:flex;align-items:center;justify-content:center;
+      width:100%;height:100%;gap:8%;isolation:isolate;
+    }
+    .store-app-icon{
+      flex:0 0 35%;aspect-ratio:1;max-width:132px;
+      display:grid;place-items:center;position:relative;overflow:hidden;
+      border-radius:24%;background:rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.85);
+      box-shadow:0 12px 28px rgba(36,35,57,.17);
+    }
+    .store-app-icon span{font-size:clamp(24px,4.5vw,48px);font-weight:800;color:#766779}
+    .store-app-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .store-app-preview{
+      flex:0 0 auto;height:100%;max-width:45%;aspect-ratio:9/16;
+      position:relative;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.65);
+      border:1px solid rgba(255,255,255,.85);box-shadow:0 14px 30px rgba(36,35,57,.17);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .store-app-preview img{width:100%;height:100%;object-fit:contain;display:block}
+    .store-app-preview.is-unavailable{display:none}
+    @media(max-width:1050px){
+      .project-apps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:760px){
+      .project-apps{margin-top:36px}
+      .project-apps-head h3{font-size:22px}
+      .project-apps-grid{grid-template-columns:1fr}
     }
 
     .thumb-image-wrap{
@@ -1416,10 +1458,10 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">WEB · DESIGN · AI</div>
+        <div class="eyebrow">WEB · APP · DESIGN · AI</div>
         <h1>기획하고,<br>AI와 함께 만들고,<br>실제로 구현합니다.</h1>
         <p>
-          웹페이지부터 모바일 콘텐츠까지, 아이디어를 구조화하고 디자인해<span class="pc-hero-break"><br></span>
+          웹페이지부터 모바일 앱까지, 아이디어를 구조화하고 디자인해<span class="pc-hero-break"><br></span>
           실제로 사용할 수 있는 화면으로 만듭니다.<span class="pc-hero-break"><br></span>
           업무 프로젝트와 개인 프로젝트를 함께 기록합니다.
         </p>
@@ -1430,6 +1472,7 @@
           <span class="chip">AI Creative</span>
           <span class="chip">HTML / CSS / JS</span>
           <span class="chip">GitHub Pages</span>
+          <span class="chip">Android / Google Play</span>
         </div>
       </div>
     </section>
@@ -1440,7 +1483,7 @@
           <div>
             <h2>Selected Projects</h2>
           </div>
-          <p>카드를 누르면 프로젝트 페이지로 이동합니다.</p>
+          <p>카드를 누르면 프로젝트 페이지 또는 Google Play로 이동합니다.</p>
         </div>
 
         <div class="grid">
@@ -1538,21 +1581,20 @@
             <div class="card-body">
               <div class="card-top">
                 <div>
-                  <div class="tag">PERSONAL · WEB & ANDROID APP</div>
+                  <div class="tag">PERSONAL · WEB GAME PLATFORM</div>
                   <h3>Nyamplay 게임 플랫폼</h3>
                 </div>
                 <div class="arrow">↗</div>
               </div>
               <p>
                 직접 기획·제작한 웹게임을 한곳에서 즐길 수 있도록 구축한 게임 플랫폼입니다.
-                웹 기반 게임 아카이브부터 Android WebView 앱 제작 및 Google Play 배포까지 직접 진행했습니다.
+                웹에서 다양한 게임을 탐색하고 즐길 수 있도록 게임 아카이브와 플레이 흐름을 구성했습니다.
               </p>
               <div class="skills">
                 <span>기획</span>
                 <span>UI Design</span>
                 <span>HTML/CSS/JS</span>
-                <span>Android</span>
-                <span>WebView</span>
+                <span>반응형</span>
               </div>
             </div>
           </a>
@@ -1595,7 +1637,7 @@
             <div class="card-body">
               <div class="card-top">
                 <div>
-                  <div class="tag">PERSONAL · HEALTH TRACKER</div>
+                  <div class="tag">PERSONAL · WEB HEALTH TRACKER</div>
                   <h3>달콤한 균형 | 나의 혈당과 식단 관리</h3>
                 </div>
                 <div class="arrow">↗</div>
@@ -1614,6 +1656,109 @@
           </a>
         </div>
 
+
+        <section class="project-apps" aria-labelledby="android-apps-title">
+          <div class="project-apps-head">
+            <h3 id="android-apps-title">Android Apps</h3>
+          </div>
+          <div class="grid project-apps-grid">
+            <a class="card" href="https://play.google.com/store/apps/details?id=com.tangyday.nyamplay" target="_blank" rel="noopener noreferrer">
+              <div class="thumb app-nyamplay">
+                <div class="store-visual" aria-hidden="true">
+                  <div class="store-app-icon">
+                    <span>N</span>
+                    <img src="https://play-lh.googleusercontent.com/Hggb6blCY1a6UGgaTHxPD1qK4lnSKBaeRl2k_V8XLFtuxFPbspUxBPeiuQ7jKK0TGbT2Xa1ZaIiujW2Z7GWS=w240-h480-rw" alt="" loading="lazy" width="240" height="240" onerror="this.style.display='none'">
+                  </div>
+                  <div class="store-app-preview">
+                    <img src="https://play-lh.googleusercontent.com/pcsb/AEecphYS9dGgvdXB8-WvuNToh1SKfSEWrbwFPLiW8J6yr29Ykzxr8QTYdRpsFGJctu7sybW9B2monc9XG9wJIzdGBfSO7c3fmQ=w526-h296-rw" alt="" loading="lazy" width="166" height="296" onerror="this.parentElement.classList.add('is-unavailable')">
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <div>
+                    <div class="tag">PERSONAL · ANDROID GAME</div>
+                    <h3>냠플레이 | 온라인 방탈출 게임</h3>
+                  </div>
+                  <div class="arrow">↗</div>
+                </div>
+                <p>귀여운 고양이들과 함께 단서를 찾고 다양한 퀴즈를 해결하는 온라인 방탈출 게임 앱입니다. 직접 기획·제작한 게임을 Android 앱으로 구현하고 Google Play에 배포했습니다.</p>
+                <div class="skills">
+                  <span>기획</span>
+                  <span>Game UX</span>
+                  <span>HTML / CSS / JS</span>
+                  <span>Android</span>
+                  <span>WebView</span>
+                  <span>Google Play</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card" href="https://play.google.com/store/apps/details?id=com.dearpocket.budget" target="_blank" rel="noopener noreferrer">
+              <div class="thumb app-dearpocket">
+                <div class="store-visual" aria-hidden="true">
+                  <div class="store-app-icon">
+                    <span>D</span>
+                    <img src="https://play-lh.googleusercontent.com/pcsb/AEecphafYL2ARuF5ZvR38RCOsAd12-gWqkbXF8IC2pS-IiiMefVKbuyB0jDEQyPaYuO91q78ME4bVSHK-3KoE_fHVJDnUN2twMw=w240-h480-rw" alt="" loading="lazy" width="240" height="240" onerror="this.style.display='none'">
+                  </div>
+                  <div class="store-app-preview">
+                    <img src="https://play-lh.googleusercontent.com/pcsb/AEecphZIfNGTmUJwgCDULwzwFZsPWCoNKLVrcdA36b0HbgrrExnOl2T392VbKlYKG1vSGWflwUV1AfmR_5g4IAo8qx2FS1w5jy7k=w526-h296-rw" alt="" loading="lazy" width="166" height="296" onerror="this.parentElement.classList.add('is-unavailable')">
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <div>
+                    <div class="tag">PERSONAL · ANDROID APP</div>
+                    <h3>디어포켓 | 월급 관리 가계부</h3>
+                  </div>
+                  <div class="arrow">↗</div>
+                </div>
+                <p>급여일에 맞춰 월별 예산과 지출을 기록하는 가계부 앱입니다. 하루 사용 가능 금액과 소비·저축 통계를 한눈에 확인할 수 있도록 기획하고 구현했습니다.</p>
+                <div class="skills">
+                  <span>기획</span>
+                  <span>UI / UX</span>
+                  <span>예산 관리</span>
+                  <span>데이터 시각화</span>
+                  <span>Android</span>
+                  <span>Google Play</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="card" href="https://play.google.com/store/apps/details?id=com.tangyday.sweetbalance" target="_blank" rel="noopener noreferrer">
+              <div class="thumb app-sweetbalance">
+                <div class="store-visual" aria-hidden="true">
+                  <div class="store-app-icon">
+                    <span>S</span>
+                    <img src="https://play-lh.googleusercontent.com/pcsb/AEecphapKS5WwilCIom3RZwEOU5nWGj21nghRw39fLKLPcMqACdMkRJnU5LzSZJ-GQwuE1_trPoAm_FVxvPO1QBA1PfPgAbY1js=w240-h480-rw" alt="" loading="lazy" width="240" height="240" onerror="this.style.display='none'">
+                  </div>
+                  <div class="store-app-preview">
+                    <img src="https://play-lh.googleusercontent.com/pcsb/AEecphbqQayK-yjcF8UUMPkDSzGZkRro11xPYsIhPeK6DnZhSq2DM9mg_LqxLG54OF9Fl6qvQPmlmFPSlW1pE1eO7TQw5oKUIw=w526-h296-rw" alt="" loading="lazy" width="166" height="296" onerror="this.parentElement.classList.add('is-unavailable')">
+                  </div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="card-top">
+                  <div>
+                    <div class="tag">PERSONAL · ANDROID APP</div>
+                    <h3>달콤한 균형 | 당뇨 관리 기록</h3>
+                  </div>
+                  <div class="arrow">↗</div>
+                </div>
+                <p>혈당, 체중, 당화혈색소와 일상 습관을 간편하게 기록하는 당뇨 관리 앱입니다. 날짜별 기록과 월별 통계를 통해 변화 흐름을 확인할 수 있도록 구현했습니다.</p>
+                <div class="skills">
+                  <span>기획</span>
+                  <span>UI / UX</span>
+                  <span>건강 기록</span>
+                  <span>데이터 시각화</span>
+                  <span>Android</span>
+                  <span>Google Play</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </section>
 
         <section class="gallery-section" id="event-gallery">
           <div class="gallery-head">
