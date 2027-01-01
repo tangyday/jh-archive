@@ -1670,6 +1670,61 @@
       }
     }
 
+    /* 프로젝트 유형마다 카드 제목·설명·태그 높이를 맞춰 균형 유지 */
+    #selected-projects > .grid, .project-apps > .project-apps-grid{
+      grid-auto-rows:1fr;
+    }
+    #selected-projects .card, .project-apps .card{
+      display:flex;
+      flex-direction:column;
+    }
+    #selected-projects .card > .thumb, .project-apps .card > .thumb{
+      flex-shrink:0;
+    }
+    #selected-projects .card-body, .project-apps .card-body{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+    }
+    #selected-projects .card-top, .project-apps .card-top{
+      flex-shrink:0;
+      min-height:var(--project-title-height,0px);
+      gap:12px;
+    }
+    #selected-projects .card-top > div:first-child, .project-apps .card-top > div:first-child{
+      min-width:0;
+    }
+    #selected-projects .card h3, .project-apps .card h3{
+      font-size:22px;
+      line-height:1.35;
+      word-break:keep-all;
+      overflow-wrap:anywhere;
+    }
+    .project-apps .card h3{font-size:20px}
+    #selected-projects .card p, .project-apps .card p{
+      flex-shrink:0;
+      min-height:var(--project-description-height,0px);
+      line-height:1.65;
+      margin-top:12px;
+    }
+    #selected-projects .skills, .project-apps .skills{
+      flex-shrink:0;
+      align-content:flex-start;
+      min-height:var(--project-skills-height,0px);
+      margin-top:auto;
+      padding-top:18px;
+    }
+    @media(max-width:800px){
+      #selected-projects .card h3, .project-apps .card h3{font-size:20px}
+      #selected-projects .card p, .project-apps .card p{font-size:14px}
+      #selected-projects .card-top, .project-apps .card-top{gap:10px}
+      #selected-projects .skills, .project-apps .skills{padding-top:16px}
+    }
+    @media(max-width:380px){
+      #selected-projects .card h3, .project-apps .card h3{font-size:19px}
+    }
+
     /* 글꼴과 관계없이 얇은 선으로 표시되는 맨 위로 이동 화살표 */
     .back-to-top-arrow{
       position:relative;
@@ -1853,8 +1908,8 @@
                 <div class="arrow">↗</div>
               </div>
               <p>
-                직접 기획·제작한 웹게임을 한곳에서 즐길 수 있도록 구축한 게임 플랫폼입니다.
-                웹에서 다양한 게임을 탐색하고 즐길 수 있도록 게임 아카이브와 플레이 흐름을 구성했습니다.
+                직접 기획·제작한 웹게임을 한곳에서 즐길 수 있는 플랫폼입니다.
+                게임 아카이브와 탐색·플레이 흐름을 구성했습니다.
               </p>
               <div class="skills">
                 <span>기획</span>
@@ -1881,8 +1936,8 @@
                 <div class="arrow">↗</div>
               </div>
               <p>
-                「고양이 카페 첫 출근!」을 테마로 제작한 스토리형 온라인 방탈출 게임입니다.
-                카페 업무를 따라가며 단서를 찾고 순서·상황형 퀴즈를 해결하는 흐름으로, 장면 탐색과 인터랙션을 중심으로 구성했습니다.
+                「고양이 카페 첫 출근!」을 테마로 한 온라인 방탈출 게임입니다.
+                카페 업무를 따라 장면을 탐색하고 단서와 상황·순서형 퀴즈를 해결합니다.
               </p>
               <div class="skills">
                 <span>기획</span>
@@ -1909,8 +1964,8 @@
                 <div class="arrow">↗</div>
               </div>
               <p>
-                혈당 수치와 식단을 기록하고 관리할 수 있도록 기획한 개인 건강 관리 웹페이지입니다.
-                일상 속 기록을 쉽고 편리하게 이어갈 수 있도록 화면과 사용 흐름을 구성했습니다.
+                혈당 수치와 식단을 기록하고 관리하는 개인 건강 관리 웹페이지입니다.
+                일상 속 기록을 쉽게 이어갈 수 있도록 화면과 사용 흐름을 구성했습니다.
               </p>
               <div class="skills">
                 <span>기획</span>
@@ -1948,7 +2003,7 @@
                   </div>
                   <div class="arrow">↗</div>
                 </div>
-                <p>귀여운 고양이들과 함께 단서를 찾고 다양한 퀴즈를 해결하는 온라인 방탈출 게임 앱입니다. 직접 기획·제작한 게임을 Android 앱으로 구현하고 Google Play에 배포했습니다.</p>
+                <p>고양이들과 단서를 찾고 퀴즈를 해결하는 온라인 방탈출 게임입니다. 직접 기획·제작해 Android 앱으로 구현하고 Google Play에 배포했습니다.</p>
                 <div class="skills">
                   <span>기획</span>
                   <span>Game UX</span>
@@ -3138,6 +3193,46 @@
         }
         update();
       });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const grids = [...document.querySelectorAll('#selected-projects > .grid, .project-apps > .project-apps-grid')];
+      const areas = [
+        ['.card-top','--project-title-height'],
+        ['.card-body > p','--project-description-height'],
+        ['.skills','--project-skills-height']
+      ];
+      let pending = false;
+
+      function syncCardHeights() {
+        pending = false;
+        grids.forEach(grid => {
+          // 숨겨진 카테고리는 제외하고, 현재 화면에서 실제로 보이는 카드들의 자연 높이를 비교한다.
+          areas.forEach(([,property]) => grid.style.removeProperty(property));
+          if (!grid.clientWidth || grid.closest('[hidden]')) return;
+          const cards = [...grid.children].filter(card => card.matches('.card') && !card.hidden);
+          if (!cards.length) return;
+          areas.forEach(([selector,property]) => {
+            const heights = cards.map(card => card.querySelector(selector))
+              .filter(Boolean).map(area => area.getBoundingClientRect().height);
+            if (heights.length) grid.style.setProperty(property,Math.ceil(Math.max(...heights)) + 'px');
+          });
+        });
+      }
+
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(syncCardHeights);
+      }
+
+      window.addEventListener('resize',schedule,{passive:true});
+      window.addEventListener('pageshow',schedule);
+      document.addEventListener('portfolio:viewchange',schedule);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+      schedule();
     })();
   </script>
 
